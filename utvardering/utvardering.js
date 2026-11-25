@@ -6,8 +6,8 @@
 const LOKALT = ['localhost', '127.0.0.1'].includes(location.hostname);
 const API = LOKALT ? 'http://127.0.0.1:8778' : 'https://bestallningar.k2.nu'; // Lokalt: mock vid testning
 const TIDSGRANS = 15000;
-const BETYG = ['helhet', 'forberedelse', 'coachning', 'rolig'];
-const OBLIGATORISKA = ['butik', ...BETYG, 'nastaAr'];
+const BETYG = ['helhet', 'forberedelse', 'coachning', 'rolig', 'bokning'];
+const OBLIGATORISKA = ['butik', ...BETYG];
 const KONTAKT = 'emanda.andersson@stampen.com';
 
 const $ = (id) => document.getElementById(id);
@@ -115,7 +115,6 @@ function lasSvar() {
   const vald = butiker.find(b => String(b.id) === $('butik').value);
   const d = { butik: vald ? vald.id : $('butik').value };
   for (const f of BETYG) d[f] = parseInt(valt(f), 10) || null;
-  d.nastaAr = valt('nastaAr');
   const forbattring = $('forbattring').value.trim();
   const namn = $('namn').value.trim();
   if (forbattring) d.forbattring = forbattring;

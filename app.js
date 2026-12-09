@@ -81,8 +81,12 @@ const ALLA_GRUPPER = [
   ]},
   { id: 'sociala-medier', namn: 'Sociala medier', falt: ['kampanjstart', 'notering'],
     hjalp: 'Samma material fungerar i båda kanalerna. Ska det bara synas i den ena, skriv det i noteringen.', val: [
-    { id: 'sociala-stillbild', namn: 'Facebook och Instagram, stillbild (.jpg)', matt: '1080×1920 px' },
-    { id: 'sociala-film', namn: 'Facebook och Instagram, film (.mp4)', matt: '1080×1920 px', info: 'Max 12 s' },
+    { id: 'sociala-flode-11-bild', namn: 'Flöde 1:1, bild (.jpg)', matt: '1080×1080 px' },
+    { id: 'sociala-flode-11-film', namn: 'Flöde 1:1, film (.mp4)', matt: '1080×1080 px', info: 'Max 12 s' },
+    { id: 'sociala-flode-45-bild', namn: 'Flöde 4:5, bild (.jpg)', matt: '1080×1350 px' },
+    { id: 'sociala-flode-45-film', namn: 'Flöde 4:5, film (.mp4)', matt: '1080×1350 px', info: 'Max 12 s' },
+    { id: 'sociala-stillbild', namn: 'Story 9:16, bild (.jpg)', matt: '1080×1920 px' },
+    { id: 'sociala-film', namn: 'Story och Reels 9:16, film (.mp4)', matt: '1080×1920 px', info: 'Max 12 s' },
     { id: 'sociala-facebookheader', namn: 'Facebookheader (.jpg)', matt: '1920×694 px', info: 'Centrera eventuell text' }
   ]},
   { id: 'ovrigt', namn: 'Övrigt', fritext: true, platshallare: 'Annat som ska tas fram, t.ex. tryck, skyltar eller annonser i andra kanaler. Skriv mått och var det ska användas.' },

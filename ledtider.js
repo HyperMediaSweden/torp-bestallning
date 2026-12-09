@@ -14,7 +14,7 @@ const LEDTIDER = {
   'kartskarmar':    { namn: 'Kartskärmar', dagar: 3 },
   'bussreklam':     { namn: 'Bussreklam', dagar: 5, tillagg: 'Plus tryck och montering hos bussbolaget, räkna med ca 10 arbetsdagar.' },
   'hemsidan':       { namn: 'Hemsidan', dagar: 3, val: { 'webheader-mp4': { namn: 'Film till hemsidan', dagar: 5 } } },
-  'sociala-medier': { namn: 'Sociala medier', dagar: 3, val: { 'sociala-film': { namn: 'Film till sociala medier', dagar: 5 } } },
+  'sociala-medier': { namn: 'Sociala medier', dagar: 3, val: { 'sociala-film': { namn: 'Film till sociala medier', dagar: 5 }, 'sociala-flode-11-film': { namn: 'Film till sociala medier', dagar: 5 }, 'sociala-flode-45-film': { namn: 'Film till sociala medier', dagar: 5 } } },
   'ovrigt':         { namn: 'Övrigt', dagar: 5, tillagg: 'Bekräftas när vi sett beställningen.' },
   // Kampanjkanaler (dolda i formuläret sedan 2026-11-10)
   'meta':           { namn: 'Facebook och Instagram', dagar: 7, kampanj: true },

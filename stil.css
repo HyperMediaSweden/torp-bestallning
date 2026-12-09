@@ -70,7 +70,8 @@ a { color: var(--plum); }
 }
 :root[data-theme="dark"] .logga img.logga-svart { display: none; }
 :root[data-theme="dark"] .logga img.logga-vit { display: block; }
-.flikar { display: flex; gap: 4px; }
+.flikar { display: flex; flex-wrap: wrap; gap: 4px; }
+.flik { white-space: nowrap; }
 .flik { font-weight: 600; font-size: 15px; color: var(--text2); text-decoration: none; padding: 8px 14px; border-radius: 999px; }
 .flik:hover { background: var(--yta); color: var(--text); }
 .flik.aktiv { background: var(--plum); color: #fff; }
@@ -261,3 +262,30 @@ textarea { resize: vertical; }
 /* Länk till formatspecen ovanför materialgrupperna */
 .spec-cta { justify-self: start; line-height: 1.25; }
 @media (max-width: 600px) { .spec-cta { justify-self: stretch; justify-content: center; text-align: center; padding-inline: 8px; font-size: 14.5px; } }
+
+/* ---------- Mina beställningar ---------- */
+.status-forklaring { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 8px; color: var(--text2); font-size: 16px; }
+.status-forklaring li { display: flex; align-items: center; gap: 10px; }
+.status-forklaring .status { min-width: 92px; text-align: center; }
+.status { display: inline-block; font-weight: 700; font-size: 15px; padding: 5px 12px; border-radius: 999px; white-space: nowrap; }
+.status-ny { background: var(--yta); color: var(--text); border: 1px solid var(--linje); }
+.status-pagar { background: var(--rosa-ton); color: var(--plum); border: 1px solid var(--rosa-ton2); }
+.status-levererad { background: var(--plum); color: #fff; border: 1px solid var(--plum); }
+.bestallningar-lista { display: grid; gap: 16px; margin-top: 8px; }
+.bestallning { background: var(--yta); border: 1px solid var(--linje); border-radius: 14px; padding: 20px 22px; display: grid; gap: 10px; min-width: 0; }
+.bestallning-levererad { border-color: var(--plum); }
+.bestallning-topp { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.bestallning-forklaring { color: var(--text2); font-size: 16px; }
+.bestallning h3 { font-size: 22px; line-height: 1.25; margin: 2px 0 0; overflow-wrap: anywhere; }
+.bestallning-fakta { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 0; font-size: 17px; }
+.bestallning-fakta dt { color: var(--text2); }
+.bestallning-fakta dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.bestallning-material summary { cursor: pointer; font-weight: 600; font-size: 16px; color: var(--plum); padding: 6px 0; }
+.bestallning-material h4 { margin: 10px 0 4px; font-size: 15px; }
+.bestallning-material ul { margin: 0; padding-left: 20px; display: grid; gap: 2px; font-size: 15px; color: var(--text2); }
+.bestallning-hamta { margin: 4px 0 0; }
+.ny-bestallning-rad { margin: 24px 0 8px; }
+@media (max-width: 560px) {
+  .bestallning-fakta { grid-template-columns: 1fr; gap: 0; }
+  .bestallning-fakta dd { margin-bottom: 6px; }
+}

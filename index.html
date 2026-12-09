@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="stil.css?v=2026-12-09a">
+<link rel="stylesheet" href="stil.css?v=2026-12-09b">
 </head>
 <body>
 
@@ -45,6 +45,7 @@
       </div>
       <nav class="flikar" aria-label="Sidor">
         <a href="#bestall" id="flik-bestall" class="flik aktiv">Beställ material</a>
+        <a href="#bestallningar" id="flik-bestallningar" class="flik">Mina beställningar</a>
         <a href="#material" id="flik-material" class="flik">Hämta material</a>
         <a href="spec/" class="flik">Specs</a>
       </nav>
@@ -217,6 +218,39 @@
   </div>
 </main>
 
+<!-- ============ VY: MINA BESTÄLLNINGAR ============ -->
+<main id="vy-bestallningar" class="vy" hidden>
+  <section class="hero">
+    <div class="inre">
+      <p class="etikett">Torp Köpcentrum · Stampen Media</p>
+      <h1>Mina beställningar</h1>
+      <p class="lead">Här ser ni allt ni har beställt och hur långt Stampen har kommit. Saknas något kan ni göra en ny beställning.</p>
+      <ul class="status-forklaring">
+        <li><span class="status status-ny">Mottagen</span> Stampen har fått beställningen</li>
+        <li><span class="status status-pagar">Pågår</span> Stampen tar fram materialet</li>
+        <li><span class="status status-levererad">Klar</span> Materialet finns att hämta</li>
+      </ul>
+    </div>
+  </section>
+  <div class="inre">
+    <form id="bkod-formular" class="block hamtkod" novalidate hidden>
+      <div class="falt">
+        <label for="bkod">Hämtkod</label>
+        <input type="text" id="bkod" name="bkod" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+        <p class="hjalp">Samma kod som för Hämta material. Koden får ni av Stampen.</p>
+        <p class="fel" id="fel-bkod" hidden></p>
+      </div>
+      <div class="skicka-rad">
+        <button type="submit" class="knapp knapp-primar" id="bkod-knapp">Visa mina beställningar</button>
+      </div>
+    </form>
+    <div id="bestallningar-lista" class="bestallningar-lista">
+      <p class="dampad">Hämtar beställningarna …</p>
+    </div>
+    <p class="ny-bestallning-rad"><a class="knapp knapp-primar" href="#bestall">Gör en ny beställning</a></p>
+  </div>
+</main>
+
 <!-- ============ VY 2: HÄMTA MATERIAL ============ -->
 <main id="vy-material" class="vy" hidden>
   <section class="hero">
@@ -252,6 +286,6 @@
 </footer>
 
 <script src="ledtider.js?v=2026-12-09a"></script>
-<script src="app.js?v=2026-12-09a"></script>
+<script src="app.js?v=2026-12-09b"></script>
 </body>
 </html>

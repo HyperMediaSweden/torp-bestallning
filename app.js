@@ -14,6 +14,7 @@ const KONFIG = {
   visaKampanjkanaler: false,
   endpoint: 'https://bestallningar.k2.nu/api/bestallning',                       // Beställningssystemet (Payload på Coolify). Tom = bara e-post.
   materialUrl: 'https://bestallningar.k2.nu/api/material-lista/torp-kopcentrum', // Publicerat material från systemet. Tom = material.json.
+  bestallningarUrl: 'https://bestallningar.k2.nu/api/bestallningar-lista/torp-kopcentrum', // Kundens beställningar med status (kräver hämtkoden). Tom = fliken döljs.
   filUrl: 'https://bestallningar.k2.nu/api/fil',      // Uppladdning av bilder och filer. Tom = blocket Bilder och filer döljs.
   amnesprefix: 'Beställning Torp',
   sidlank: 'torp.k2.nu'
@@ -935,14 +936,121 @@ function ritaMaterial(data) {
   if (data.uppdaterad) { const p = document.createElement('p'); p.className = 'dampad'; p.textContent = 'Senast uppdaterad ' + data.uppdaterad; rot.appendChild(p); }
 }
 
+/* ---------- Mina beställningar ---------- */
+/* Samma hämtkod som materialet (sparas bara på den här enheten). Visar varje beställning med
+   status i klartext: Mottagen, Pågår, Klar. Skriven för att vara tydlig även för den som sällan är här. */
+const MANADER = ['januari', 'februari', 'mars', 'april', 'maj', 'juni', 'juli', 'augusti', 'september', 'oktober', 'november', 'december'];
+function lattDatum(iso) {
+  if (!iso) return '';
+  const [y, m, d] = iso.split('-').map(Number);
+  const ar = y !== new Date().getFullYear() ? ' ' + y : '';
+  return d + ' ' + MANADER[m - 1] + ar;
+}
+
+function visaBkodFormular(fel) {
+  $('bkod-formular').hidden = false;
+  $('bestallningar-lista').textContent = '';
+  $('fel-bkod').textContent = fel || '';
+  $('fel-bkod').hidden = !fel;
+}
+
+function visaBestallningarFel(text) {
+  const rot = $('bestallningar-lista');
+  rot.textContent = '';
+  const t = document.createElement('div'); t.className = 'tomt';
+  const p = document.createElement('p'); p.textContent = text; t.appendChild(p);
+  rot.appendChild(t);
+}
+
+async function visaBestallningar() {
+  const kod = lasHamtkod();
+  if (!kod) { visaBkodFormular(''); return; }
+  await hamtaBestallningar(kod);
+}
+
+async function hamtaBestallningar(kod) {
+  const knapp = $('bkod-knapp');
+  knapp.disabled = true;
+  let svar = null, j = null;
+  try {
+    svar = await fetch(KONFIG.bestallningarUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ kod }),
+      cache: 'no-store'
+    });
+    try { j = await svar.json(); } catch (e) { /* inget JSON-svar */ }
+  } catch (e) { /* hanteras nedan */ }
+  knapp.disabled = false;
+  if (!svar) { $('bkod-formular').hidden = true; visaBestallningarFel('Det gick inte att nå Stampens system. Försök igen om en stund.'); return; }
+  if (svar.status === 401) { glomHamtkod(); visaBkodFormular((j && j.fel) || 'Koden stämmer inte. Kontrollera den och försök igen.'); return; }
+  if (svar.status === 429) { visaBkodFormular((j && j.fel) || 'För många försök. Vänta en stund och försök igen.'); return; }
+  if (!svar.ok) { $('bkod-formular').hidden = true; visaBestallningarFel('Det gick inte att hämta beställningarna just nu. Försök igen om en stund.'); return; }
+  sparaHamtkod(kod);
+  $('bkod-formular').hidden = true;
+  $('bkod').value = '';
+  $('fel-bkod').hidden = true;
+  ritaBestallningar(j);
+}
+
+function ritaBestallningar(data) {
+  const rot = $('bestallningar-lista');
+  rot.textContent = '';
+  const lista = (data && data.bestallningar) || [];
+  if (!lista.length) {
+    const t = document.createElement('div'); t.className = 'tomt';
+    t.innerHTML = '<h3>Inga beställningar ännu</h3><p>När ni har skickat en beställning syns den här, med status.</p>';
+    rot.appendChild(t);
+    return;
+  }
+  const el = (tagg, klass, text) => { const e = document.createElement(tagg); if (klass) e.className = klass; if (text != null) e.textContent = text; return e; };
+  for (const b of lista) {
+    const kort = el('article', 'bestallning bestallning-' + b.status);
+    const topp = el('div', 'bestallning-topp');
+    topp.appendChild(el('span', 'status status-' + b.status, b.statusEtikett));
+    topp.appendChild(el('span', 'bestallning-forklaring', b.statusForklaring));
+    kort.appendChild(topp);
+    kort.appendChild(el('h3', null, b.galler || 'Beställning'));
+    const fakta = el('dl', 'bestallning-fakta');
+    const rad = (etikett, varde) => { if (!varde) return; fakta.appendChild(el('dt', null, etikett)); fakta.appendChild(el('dd', null, varde)); };
+    rad('Beställd', lattDatum(b.skickad) + (b.bestallare ? ' av ' + b.bestallare : ''));
+    rad('Ska vara klart', lattDatum(b.leverans));
+    if (b.start || b.slut) rad('Period', [lattDatum(b.start), lattDatum(b.slut)].filter(Boolean).join(' – '));
+    rad('Nummer', String(b.nummer));
+    kort.appendChild(fakta);
+    if (b.material && b.material.length) {
+      const det = el('details', 'bestallning-material');
+      const antal = b.material.reduce((n, g) => n + (g.rader.length || 1), 0);
+      det.appendChild(el('summary', null, 'Visa vad som beställdes (' + antal + ')'));
+      for (const g of b.material) {
+        det.appendChild(el('h4', null, g.grupp));
+        const ul = el('ul');
+        for (const r of g.rader) ul.appendChild(el('li', null, r));
+        det.appendChild(ul);
+      }
+      kort.appendChild(det);
+    }
+    if (b.status === 'levererad') {
+      const p = el('p', 'bestallning-hamta');
+      const a = el('a', 'knapp knapp-sekundar', 'Hämta materialet'); a.href = '#material';
+      p.appendChild(a); kort.appendChild(p);
+    }
+    rot.appendChild(kort);
+  }
+}
+
 /* ---------- Vyer (flikar) ---------- */
 function visaVy() {
-  const vy = location.hash === '#material' ? 'material' : 'bestall';
+  const vy = location.hash === '#material' ? 'material' : (location.hash === '#bestallningar' && KONFIG.bestallningarUrl ? 'bestallningar' : 'bestall');
   $('vy-bestall').hidden = vy !== 'bestall';
   $('vy-material').hidden = vy !== 'material';
+  $('vy-bestallningar').hidden = vy !== 'bestallningar';
   $('flik-bestall').classList.toggle('aktiv', vy === 'bestall');
   $('flik-material').classList.toggle('aktiv', vy === 'material');
+  $('flik-bestallningar').classList.toggle('aktiv', vy === 'bestallningar');
   if (vy === 'material') visaMaterial();
+  if (vy === 'bestallningar') visaBestallningar();
+  if (vy !== 'bestall') window.scrollTo({ top: 0 });
   if (vy === 'bestall' && location.hash && location.hash !== '#bestall') {
     const mal = document.querySelector(location.hash);
     if (mal) mal.scrollIntoView({ behavior: 'smooth' });
@@ -953,7 +1061,7 @@ function visaVy() {
 function start() {
   // En äldre index.html ur webbläsarens cache saknar nyare delar av sidan. Ladda då om en gång,
   // en omladdning frågar alltid servern (som svarar med Cache-Control: no-cache).
-  if (!$('grupper-kampanj') || !$('block-filer') || !$('hamtkod-formular') || !$('ledtid-tidigast')) {
+  if (!$('grupper-kampanj') || !$('block-filer') || !$('hamtkod-formular') || !$('ledtid-tidigast') || !$('vy-bestallningar')) {
     let redan = false;
     try { redan = sessionStorage.getItem('torp-omladdad') === '1'; sessionStorage.setItem('torp-omladdad', '1'); } catch (e) { redan = true; }
     if (!redan) { location.reload(); return; }
@@ -1006,6 +1114,13 @@ function start() {
     hamtaMaterial(kod);
   });
   $('glom-kod-knapp').addEventListener('click', () => { glomHamtkod(); visaHamtkodFormular(''); });
+  $('bkod-formular').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const kod = $('bkod').value.trim();
+    if (!kod) { visaBkodFormular('Skriv in hämtkoden.'); return; }
+    hamtaBestallningar(kod);
+  });
+  if (!KONFIG.bestallningarUrl) $('flik-bestallningar').hidden = true;
   window.addEventListener('hashchange', visaVy);
   visaVy();
   uppdatera();

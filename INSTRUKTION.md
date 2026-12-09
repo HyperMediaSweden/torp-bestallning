@@ -53,7 +53,7 @@ och Frida. Lägg till eller ta bort adresser där och spara.
 ## Om något krånglar
 
 Om systemet inte svarar när Torp skickar, öppnas i stället ett färdigt mejl till annonsproduktion@stampen.com med kopia
-till Emanda och Frida. Beställningen finns då bara i mejlet, så lägg in den för hand under
+till Emanda, Nellie och Frida. Beställningen finns då bara i mejlet, så lägg in den för hand under
 **Beställningar → Skapa ny** om ni vill ha den i systemet. Frågor om systemet: Frida.
 
 ## Julkalendern: filmbokningar (till Emanda)

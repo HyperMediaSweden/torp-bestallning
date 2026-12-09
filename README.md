@@ -67,7 +67,7 @@ Siffrorna är förslag från 2026-11-17 och är inte avstämda mot Nellies ledti
    en länk till beställningen i admin. Kunden ser "Beställningen är mottagen" med beställningsnummer.
 3. **Reservväg:** går systemet inte att nå öppnas i stället ett färdigifyllt mejl i kundens
    e-postprogram, adresserat till **annonsproduktion@stampen.com** med kopia till
-   **emanda.andersson@stampen.com** och **frida.baldvinsdottir@stampen.com** (`KONFIG.till`/`KONFIG.kopia`). Texten kopieras också till urklipp.
+   **emanda.andersson@stampen.com**, **nellie.petersen@stampen.com** och **frida.baldvinsdottir@stampen.com** (`KONFIG.till`/`KONFIG.kopia`). Texten kopieras också till urklipp.
 
 Är `KONFIG.endpoint` tom används bara mejlvägen. Instruktion till produktionen: `INSTRUKTION.md`.
 

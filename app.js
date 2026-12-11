@@ -54,7 +54,6 @@ const ALLA_GRUPPER = [
   ]},
   { id: 'affischer', antal: true, namn: 'Öppettider-affischer', falt: ['uppsattning', 'notering'],
     leverantor: 'Arkitektkopia, henrik.fagerberg@arkitektkopia.se', leverantorEtikett: 'Tryck beställs av er hos:', val: [
-    { id: 'affisch-700x1000', namn: 'Affisch', matt: '700×1000 mm' },
     { id: 'affisch-eurosize', namn: 'Eurosize', matt: '1185×1750 mm', info: 'Synlig yta 1155×1710 mm, upplösning 120 dpi' }
   ]},
   { id: 'skarmar', antal: true, namn: 'Digitala skärmar', info: 'Film 5–10 s, max 12 s, gärna rörligt', falt: ['kampanjstart', 'kampanjslut', 'notering'],
